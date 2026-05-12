@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: payments-dev
+  namespace: argocd
+  labels:
+    app: payments
+    env: dev
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/fazalkhan12/gitops-config.git
+    targetRevision: HEAD
+    path: apps/payments/overlays/dev
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: payments-dev
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
